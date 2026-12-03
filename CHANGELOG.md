@@ -1,6 +1,8 @@
 ## Unreleased
 * Fix `Scaffold.geometryOf() called with a context that does not contain a Scaffold` when the bar is placed into a `Scaffold` from the `material_ui` package [#104](https://github.com/LanarsInc/animated-bottom-navigation-bar-flutter/issues/104)
 * Draw the bar without a notch instead of throwing when it has no `Scaffold` above it
+* Keep the app text style for `tabBuilder` tabs in apps built with the `material_ui` package
+* Fix `setState() called after dispose()` and a listener leak with `notchAndCornersAnimation`
 
 ## [1.4.1] - 2026-08-04
 * Fix notch alignment for an inset navigation bar [#93](https://github.com/LanarsInc/animated-bottom-navigation-bar-flutter/pull/93)

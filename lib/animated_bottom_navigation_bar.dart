@@ -344,19 +344,25 @@ class _AnimatedBottomNavigationBarState extends State<AnimatedBottomNavigationBa
         }
       });
     });
+
+    widget.notchAndCornersAnimation?.addListener(_onNotchAndCornersAnimation);
   }
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     _scaffoldGeometry = ScaffoldGeometrySource.of(context);
-
-    widget.notchAndCornersAnimation?.addListener(() => setState(() {}));
   }
+
+  void _onNotchAndCornersAnimation() => setState(() {});
 
   @override
   void didUpdateWidget(AnimatedBottomNavigationBar oldWidget) {
     super.didUpdateWidget(oldWidget);
+    if (widget.notchAndCornersAnimation != oldWidget.notchAndCornersAnimation) {
+      oldWidget.notchAndCornersAnimation?.removeListener(_onNotchAndCornersAnimation);
+      widget.notchAndCornersAnimation?.addListener(_onNotchAndCornersAnimation);
+    }
     if (widget.activeIndex != oldWidget.activeIndex) {
       _startBubbleAnimation();
     }
@@ -372,6 +378,7 @@ class _AnimatedBottomNavigationBarState extends State<AnimatedBottomNavigationBa
 
   @override
   void dispose() {
+    widget.notchAndCornersAnimation?.removeListener(_onNotchAndCornersAnimation);
     _bubbleController.dispose();
     super.dispose();
   }
@@ -420,6 +427,10 @@ class _AnimatedBottomNavigationBarState extends State<AnimatedBottomNavigationBa
     return Material(
       clipBehavior: Clip.antiAlias,
       color: bottomBarBackgroundColor,
+      // Keeps the text style of the app around the bar. Without it, the style
+      // comes from the theme of `flutter/material`, which is not the app theme
+      // when the app is built with the `material_ui` package.
+      textStyle: context.dependOnInheritedWidgetOfExactType<DefaultTextStyle>()?.style,
       child: DecoratedBox(
         decoration: BoxDecoration(gradient: widget.backgroundGradient),
         child: SafeArea(
