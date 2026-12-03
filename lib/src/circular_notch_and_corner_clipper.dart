@@ -1,13 +1,12 @@
-import 'package:flutter/foundation.dart';
+import 'package:animated_bottom_navigation_bar/src/scaffold_geometry_source.dart';
 import 'package:flutter/material.dart';
 
 class CircularNotchedAndCorneredRectangleClipper extends CustomClipper<Path> {
-  final ValueListenable<ScaffoldGeometry> geometry;
+  final ScaffoldGeometrySource geometry;
   final NotchedShape shape;
   final double notchMargin;
   final NotchAreaCache notchAreaCache;
   final GlobalKey navigationBarKey;
-  final BuildContext? scaffoldContext;
 
   CircularNotchedAndCorneredRectangleClipper({
     required this.geometry,
@@ -15,8 +14,7 @@ class CircularNotchedAndCorneredRectangleClipper extends CustomClipper<Path> {
     required this.notchMargin,
     required this.notchAreaCache,
     required this.navigationBarKey,
-    this.scaffoldContext,
-  }) : super(reclip: geometry);
+  }) : super(reclip: geometry.listenable);
 
   @override
   Path getClip(Size size) {
@@ -30,7 +28,7 @@ class CircularNotchedAndCorneredRectangleClipper extends CustomClipper<Path> {
 
   Rect? _resolveNotchArea() {
     try {
-      final geometryValue = geometry.value;
+      final geometryValue = geometry.read();
       final buttonArea = geometryValue.floatingActionButtonArea;
       final navigationBarOffset = _navigationBarOffsetInScaffold;
 
@@ -57,7 +55,7 @@ class CircularNotchedAndCorneredRectangleClipper extends CustomClipper<Path> {
 
   Offset? get _navigationBarOffsetInScaffold {
     final navigationBarObject = navigationBarKey.currentContext?.findRenderObject();
-    final scaffoldObject = scaffoldContext?.findRenderObject();
+    final scaffoldObject = geometry.scaffoldContext?.findRenderObject();
 
     if ((navigationBarObject is! RenderBox) ||
         (scaffoldObject is! RenderBox) ||
@@ -80,7 +78,7 @@ class CircularNotchedAndCorneredRectangleClipper extends CustomClipper<Path> {
 
 /// Keeps the area the notch was last built around.
 ///
-/// The area comes from [ScaffoldGeometry], which the framework only allows to
+/// The area comes from the scaffold geometry, which the framework only allows to
 /// be read while painting. Clip paths however are also built outside of the
 /// paint phase, so the last painted area is remembered to build the very same
 /// path in that case.
