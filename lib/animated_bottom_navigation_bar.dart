@@ -9,8 +9,8 @@ import 'package:animated_bottom_navigation_bar/src/exceptions.dart';
 import 'package:animated_bottom_navigation_bar/src/gap_item.dart';
 import 'package:animated_bottom_navigation_bar/src/navigation_bar_item.dart';
 import 'package:animated_bottom_navigation_bar/src/safe_area_values.dart';
+import 'package:animated_bottom_navigation_bar/src/scaffold_geometry_source.dart';
 import 'package:animated_bottom_navigation_bar/src/visible_animator.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 export 'package:animated_bottom_navigation_bar/src/safe_area_values.dart';
@@ -307,12 +307,10 @@ class AnimatedBottomNavigationBar extends StatefulWidget {
 }
 
 class _AnimatedBottomNavigationBarState extends State<AnimatedBottomNavigationBar> with TickerProviderStateMixin {
-  late ValueListenable<ScaffoldGeometry> geometryListenable;
+  late ScaffoldGeometrySource _scaffoldGeometry;
 
   final _notchAreaCache = NotchAreaCache();
   final _navigationBarKey = GlobalKey();
-
-  BuildContext? _scaffoldContext;
 
   late final AnimationController _bubbleController;
 
@@ -351,8 +349,7 @@ class _AnimatedBottomNavigationBarState extends State<AnimatedBottomNavigationBa
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    geometryListenable = Scaffold.geometryOf(context);
-    _scaffoldContext = Scaffold.maybeOf(context)?.context;
+    _scaffoldGeometry = ScaffoldGeometrySource.of(context);
 
     widget.notchAndCornersAnimation?.addListener(() => setState(() {}));
   }
@@ -389,11 +386,10 @@ class _AnimatedBottomNavigationBarState extends State<AnimatedBottomNavigationBa
         leftCornerRadius: widget.leftCornerRadius ?? 0.0,
         rightCornerRadius: widget.rightCornerRadius ?? 0.0,
       ),
-      geometry: geometryListenable,
+      geometry: _scaffoldGeometry,
       notchMargin: widget.notchMargin ?? 8,
       notchAreaCache: _notchAreaCache,
       navigationBarKey: _navigationBarKey,
-      scaffoldContext: _scaffoldContext,
     );
 
     return PhysicalShape(
