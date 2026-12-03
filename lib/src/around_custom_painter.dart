@@ -61,10 +61,10 @@ class _AroundCustomPainter extends CustomPainter {
     final shadowPaint = shadow?.toPaint();
 
     if (size.height != 0) {
-      if (borderPaint.color.value != Colors.transparent.value) {
+      if (borderPaint.color != Colors.transparent) {
         canvas.drawPath(clipPath, borderPaint);
       }
-      if (shadow != null && shadow!.color.value != Colors.transparent.value) {
+      if (shadow != null && shadow!.color != Colors.transparent) {
         canvas.drawPath(clipPath.shift(shadow!.offset), shadowPaint!);
       }
     }

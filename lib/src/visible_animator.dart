@@ -30,9 +30,15 @@ class _VisibleAnimatorState extends State<VisibleAnimator> {
 
   @override
   Widget build(BuildContext context) {
-    return SizeTransition(
-      axisAlignment: -1,
-      sizeFactor: _animation,
+    return AnimatedBuilder(
+      animation: _animation,
+      builder: (context, child) => ClipRect(
+        child: Align(
+          alignment: AlignmentDirectional.topStart,
+          heightFactor: _animation.value.clamp(0.0, double.infinity),
+          child: child,
+        ),
+      ),
       child: widget.child,
     );
   }

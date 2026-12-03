@@ -303,7 +303,7 @@ class AnimatedBottomNavigationBar extends StatefulWidget {
         );
 
   @override
-  _AnimatedBottomNavigationBarState createState() => _AnimatedBottomNavigationBarState();
+  State<AnimatedBottomNavigationBar> createState() => _AnimatedBottomNavigationBarState();
 }
 
 class _AnimatedBottomNavigationBarState extends State<AnimatedBottomNavigationBar> with TickerProviderStateMixin {
