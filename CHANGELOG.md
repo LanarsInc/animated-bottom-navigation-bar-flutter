@@ -1,3 +1,7 @@
+## Unreleased
+
+- Migrate from `package:flutter/material.dart` to `package:material_ui` so the package works in apps that have left the legacy Material library (Flutter 3.47+).
+
 ## [1.4.2] - 2026-12-03
 * Fix `Scaffold.geometryOf() called with a context that does not contain a Scaffold` when the bar is placed into a `Scaffold` from the `material_ui` package [#104](https://github.com/LanarsInc/animated-bottom-navigation-bar-flutter/issues/104)
 * Draw the bar without a notch instead of throwing when it has no `Scaffold` above it

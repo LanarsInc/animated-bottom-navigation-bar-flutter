@@ -1,5 +1,5 @@
 import 'package:animated_bottom_navigation_bar/src/scaffold_geometry_source.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class CircularNotchedAndCorneredRectangleClipper extends CustomClipper<Path> {
   final ScaffoldGeometrySource geometry;
