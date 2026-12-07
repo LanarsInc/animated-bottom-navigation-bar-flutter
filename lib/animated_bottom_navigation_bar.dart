@@ -11,7 +11,7 @@ import 'package:animated_bottom_navigation_bar/src/navigation_bar_item.dart';
 import 'package:animated_bottom_navigation_bar/src/safe_area_values.dart';
 import 'package:animated_bottom_navigation_bar/src/scaffold_geometry_source.dart';
 import 'package:animated_bottom_navigation_bar/src/visible_animator.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 export 'package:animated_bottom_navigation_bar/src/safe_area_values.dart';
 

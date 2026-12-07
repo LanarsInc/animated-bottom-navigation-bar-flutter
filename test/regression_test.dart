@@ -3,7 +3,7 @@
 // It only uses the Material library through the import below, so the very
 // same suite also runs against an app built with the `material_ui` package by
 // replacing that import with `package:material_ui/material_ui.dart`.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:animated_bottom_navigation_bar/animated_bottom_navigation_bar.dart';
 import 'package:animated_bottom_navigation_bar/src/around_custom_painter.dart';

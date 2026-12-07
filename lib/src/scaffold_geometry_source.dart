@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The part of a scaffold's geometry the navigation bar needs to build its
 /// notch around the floating action button.
